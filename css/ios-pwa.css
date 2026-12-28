@@ -7,14 +7,21 @@
     --safe-left: env(safe-area-inset-left, 0px);
 }
 
-html,
+/* 严禁对 html 和 body 同时设置 overflow-x: hidden（会触发双滚动容器导致桌面端无法上下滚动） */
+html {
+    background-color: #0f1622;
+    height: auto !important;
+    min-height: 100%;
+    overflow-y: auto;
+    -webkit-text-size-adjust: 100%;
+}
+
 body {
     background-color: #0f1622;
-    overscroll-behavior-y: none;
-    overflow-x: hidden;
-    max-width: 100%;
+    height: auto !important;
+    min-height: 100vh;
+    overflow-x: clip;
     -webkit-tap-highlight-color: transparent;
-    -webkit-text-size-adjust: 100%;
 }
 
 button,
@@ -44,9 +51,9 @@ label {
     padding-right: calc(1rem + var(--safe-right));
 }
 
-/* 首页主容器 */
+/* 首页主容器：保持自然文档流高度，绝不锁定视口滚动 */
 .pwa-safe-main {
-    min-height: 100dvh;
+    min-height: calc(100vh - 120px);
     height: auto !important;
 }
 
@@ -66,9 +73,9 @@ label {
     padding-right: calc(1rem + var(--safe-right)) !important;
 }
 
-/* 底部安全区（防止被 iPhone Home Indicator 遮挡） */
+/* 底部安全区（防止被 iPhone Home Indicator 遮挡，确保桌面与手机端完整显示） */
 .footer {
-    padding-bottom: calc(1.5rem + var(--safe-bottom));
+    padding-bottom: calc(2rem + var(--safe-bottom));
 }
 
 /* Toast 避开状态栏 */
@@ -76,7 +83,8 @@ label {
     top: calc(1rem + var(--safe-top));
 }
 
-/* iOS 独立桌面 App 模式下优化视口 */
+/* 仅在 iOS/Android 独立桌面 App 模式下限制橡皮筋下拉 */
+html.pwa-standalone,
 html.pwa-standalone body {
-    min-height: 100dvh;
+    overscroll-behavior-y: contain;
 }

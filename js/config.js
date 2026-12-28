@@ -23,7 +23,7 @@ const SITE_CONFIG = {
 // 短剧识别与过滤配置
 const DUANJU_CONFIG = {
     onlyStorage: 'duanjuOnlyEnabled',
-    typePattern: /短剧|爽剧|爽文|微短剧|漫剧|反转|逆袭|脑洞|女频|古装仙侠|现代都市|闪婚|甜宠|战神|神豪|赘婿|萌宝|重生|擦边短剧/i,
+    typePattern: /短剧|爽剧|爽文|微短剧|漫剧|反转|逆袭|脑洞|女频|古装仙侠|现代都市|闪婚|离婚|甜宠|战神|神豪|赘婿|萌宝|重生|民国|穿越|年代|言情|总裁|悬疑|擦边短剧/i,
     titlePattern: /短剧|漫剧/i
 };
 

@@ -11,7 +11,8 @@
                 { source: 'he-lz', typeId: 46 },
                 { source: 'he-dy', typeId: 36 },
                 { source: 'he-ff', typeId: 36 },
-                { source: 'he-bf', typeId: 58 }
+                { source: 'he-bf', typeId: 58 },
+                { source: 'he-iq', typeId: 38 }
             ]
         },
         {
@@ -19,15 +20,32 @@
             label: '反转爽文',
             feeds: [
                 { source: 'he-bf', typeId: 62 },
-                { source: 'he-md', typeId: 38 }
+                { source: 'he-bd', typeId: 65 },
+                { source: 'he-ik', typeId: 45 }
+            ]
+        },
+        {
+            id: 'ceo',
+            label: '女恋总裁',
+            feeds: [
+                { source: 'he-bf', typeId: 63 },
+                { source: 'he-bd', typeId: 64 }
             ]
         },
         {
             id: 'marriage',
-            label: '闪婚甜宠',
+            label: '闪婚离婚',
             feeds: [
                 { source: 'he-bf', typeId: 64 },
-                { source: 'he-lz', typeId: 46 }
+                { source: 'he-md', typeId: 38 }
+            ]
+        },
+        {
+            id: 'romance',
+            label: '现代言情',
+            feeds: [
+                { source: 'he-bf', typeId: 61 },
+                { source: 'he-bd', typeId: 69 }
             ]
         },
         {
@@ -35,7 +53,7 @@
             label: '都市脑洞',
             feeds: [
                 { source: 'he-bf', typeId: 65 },
-                { source: 'he-dy', typeId: 36 }
+                { source: 'he-bd', typeId: 69 }
             ]
         },
         {
@@ -43,7 +61,31 @@
             label: '古装仙侠',
             feeds: [
                 { source: 'he-bf', typeId: 66 },
-                { source: 'he-ff', typeId: 36 }
+                { source: 'he-bd', typeId: 66 }
+            ]
+        },
+        {
+            id: 'timetravel',
+            label: '穿越年代',
+            feeds: [
+                { source: 'he-bf', typeId: 60 },
+                { source: 'he-bd', typeId: 67 }
+            ]
+        },
+        {
+            id: 'republic',
+            label: '重生民国',
+            feeds: [
+                { source: 'he-bf', typeId: 59 },
+                { source: 'he-bd', typeId: 67 }
+            ]
+        },
+        {
+            id: 'mystery',
+            label: '脑洞悬疑',
+            feeds: [
+                { source: 'he-bd', typeId: 68 },
+                { source: 'he-bf', typeId: 65 }
             ]
         },
         {
@@ -52,7 +94,9 @@
             feeds: [
                 { source: 'he-md', typeId: 42 },
                 { source: 'he-lz', typeId: 52 },
-                { source: 'he-bf', typeId: 68 }
+                { source: 'he-bf', typeId: 68 },
+                { source: 'he-iq', typeId: 43 },
+                { source: 'he-bd', typeId: 54 }
             ]
         }
     ];
