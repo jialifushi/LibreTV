@@ -13,9 +13,9 @@ const PASSWORD_CONFIG = {
 
 // 网站信息配置
 const SITE_CONFIG = {
-    name: 'LibreTV',
-    url: 'https://libretv.is-an.org',
-    description: '免费在线视频搜索与观看平台',
+    name: 'FreeTV',
+    url: '',
+    description: '在线视频搜索与观看平台',
     logo: 'image/logo.png',
     version: '1.1.0'
 };
@@ -139,7 +139,7 @@ const AGGREGATED_SEARCH_CONFIG = {
     timeout: 8000,            // 单个源超时时间（毫秒）
     maxResults: 10000,          // 最大结果数量
     parallelRequests: true,   // 是否并行请求所有源
-    showSourceBadges: true    // 是否显示来源徽章
+    showSourceBadges: false   // 去敏模式：隐藏来源徽章
 };
 
 // 抽象API请求配置
@@ -187,8 +187,8 @@ const PLAYER_CONFIG = {
 const ERROR_MESSAGES = {
     NETWORK_ERROR: '网络连接错误，请检查网络设置',
     TIMEOUT_ERROR: '请求超时，服务器响应时间过长',
-    API_ERROR: 'API接口返回错误，请尝试更换数据源',
-    PLAYER_ERROR: '播放器加载失败，请尝试其他视频源',
+    API_ERROR: '接口暂时繁忙，请稍后重试',
+    PLAYER_ERROR: '播放器加载失败，请尝试切换其他线路',
     UNKNOWN_ERROR: '发生未知错误，请刷新页面重试'
 };
 

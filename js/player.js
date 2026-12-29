@@ -1371,29 +1371,17 @@ function renderResourceInfoBar() {
       </button>
     `;
 
-    // 查找当前源名称，从 API_SITES 和 custom_api 中查找即可
-    let resourceName = currentSource
-    if (currentSource && API_SITES[currentSource]) {
-        resourceName = API_SITES[currentSource].name;
-    }
-    if (resourceName === currentSource) {
-        const customAPIs = JSON.parse(localStorage.getItem('customAPIs') || '[]');
-        const customIndex = parseInt(currentSource.replace('custom_', ''), 10);
-        if (customAPIs[customIndex]) {
-            resourceName = customAPIs[customIndex].name || '自定义资源';
-        }
-    }
-
+    // 去敏模式：仅显示通用线路标识，不暴露底层源站名称
     container.innerHTML = `
       <div class="resource-info-bar-left flex">
-        <span>${resourceName}</span>
-        <span class="resource-info-bar-videos">${currentEpisodes.length} 个视频</span>
+        <span>当前播放线路</span>
+        <span class="resource-info-bar-videos">${currentEpisodes.length} 集</span>
       </div>
       <button class="resource-switch-btn flex" id="switchResourceBtn" onclick="showSwitchResourceModal()">
         <span class="resource-switch-icon">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 4v16m0 0l-6-6m6 6l6-6" stroke="#a67c2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
-        切换资源
+        切换线路
       </button>
     `;
 }
@@ -1551,15 +1539,17 @@ async function showSwitchResourceModal() {
         return speedA - speedB;
     });
 
-    // 渲染资源列表
+    // 渲染资源列表（去敏：以通用线路序号展示）
     let html = '<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 p-4">';
+    let lineNo = 0;
     
     for (const [sourceKey, result] of sortedResults) {
         if (!result) continue;
+        lineNo += 1;
         
         // 修复 isCurrentSource 判断，确保类型一致
         const isCurrentSource = String(sourceKey) === String(currentSourceCode) && String(result.vod_id) === String(currentVideoId);
-        const sourceName = resourceOptions.find(opt => opt.key === sourceKey)?.name || '未知资源';
+        const sourceName = `线路 ${lineNo}`;
         const speedResult = speedResults[sourceKey] || { speed: -1, error: '未测试' };
         
         const imgCfg = buildImageProxyConfig(result.vod_pic);

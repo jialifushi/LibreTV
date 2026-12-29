@@ -1,26 +1,13 @@
-// UI相关函数
+// UI相关函数（去敏模式：禁止用户侧打开设置面板）
 function toggleSettings(e) {
-    // 强化的密码保护校验 - 防止绕过
-    try {
-        if (window.ensurePasswordProtection) {
-            window.ensurePasswordProtection();
-        } else {
-            // 兼容性检查
-            if (window.isPasswordProtected && window.isPasswordVerified) {
-                if (window.isPasswordProtected() && !window.isPasswordVerified()) {
-                    showPasswordModal && showPasswordModal();
-                    return;
-                }
-            }
-        }
-    } catch (error) {
-        console.warn('Password protection check failed:', error.message);
-        return;
+    if (e) {
+        e.preventDefault();
+        e.stopPropagation();
     }
-    // 阻止事件冒泡，防止触发document的点击事件
-    e && e.stopPropagation();
     const panel = document.getElementById('settingsPanel');
-    panel.classList.toggle('show');
+    if (panel) {
+        panel.classList.remove('show');
+    }
 }
 
 // 改进的Toast显示函数 - 支持队列显示多个Toast

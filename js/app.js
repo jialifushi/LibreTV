@@ -16,34 +16,16 @@ function getDefaultBuiltinAPIKeys() {
     return Object.keys(API_SITES).filter(k => API_SITES[k] && !API_SITES[k].adult);
 }
 
-// 页面初始化
+// 页面初始化（锁定并自动应用预置配置，用户无需手动设置即可使用服务）
 document.addEventListener('DOMContentLoaded', function () {
-    // 先校验并初始化默认选中源（首次访问或旧配置无有效源时，默认全选内置源）
     const defaultKeys = getDefaultBuiltinAPIKeys();
-    const validSelected = Array.isArray(selectedAPIs)
-        ? selectedAPIs.filter(k => (API_SITES[k] && !API_SITES[k].adult) || (typeof k === 'string' && k.startsWith('custom_')))
-        : [];
-
-    if (!localStorage.getItem('hasInitializedDefaults')) {
-        selectedAPIs = defaultKeys.slice();
-        localStorage.setItem('selectedAPIs', JSON.stringify(selectedAPIs));
-
-        // 默认选中过滤开关
-        localStorage.setItem('yellowFilterEnabled', 'true');
-        localStorage.setItem(PLAYER_CONFIG.adFilteringStorage, 'true');
-
-        // 默认启用豆瓣功能
-        localStorage.setItem('doubanEnabled', 'true');
-
-        // 标记已初始化默认值
-        localStorage.setItem('hasInitializedDefaults', 'true');
-    } else if (validSelected.length === 0 && defaultKeys.length > 0 && customAPIs.length === 0) {
-        selectedAPIs = defaultKeys.slice();
-        localStorage.setItem('selectedAPIs', JSON.stringify(selectedAPIs));
-    } else if (validSelected.length !== selectedAPIs.length) {
-        selectedAPIs = validSelected;
-        localStorage.setItem('selectedAPIs', JSON.stringify(selectedAPIs));
-    }
+    selectedAPIs = defaultKeys.slice();
+    customAPIs = [];
+    localStorage.setItem('selectedAPIs', JSON.stringify(selectedAPIs));
+    localStorage.setItem('yellowFilterEnabled', 'true');
+    localStorage.setItem(PLAYER_CONFIG.adFilteringStorage, 'true');
+    localStorage.setItem('doubanEnabled', 'true');
+    localStorage.setItem('hasInitializedDefaults', 'true');
 
     // 初始化API复选框
     initAPICheckboxes();
@@ -531,14 +513,7 @@ function removeCustomApi(index) {
 
 function toggleSettings(e) {
     const settingsPanel = document.getElementById('settingsPanel');
-    if (!settingsPanel) return;
-
-    if (settingsPanel.classList.contains('show')) {
-        settingsPanel.classList.remove('show');
-    } else {
-        settingsPanel.classList.add('show');
-    }
-
+    if (settingsPanel) settingsPanel.classList.remove('show');
     if (e) {
         e.preventDefault();
         e.stopPropagation();
@@ -758,7 +733,7 @@ async function search() {
                               d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                     <h3 class="mt-2 text-lg font-medium text-gray-400">没有找到匹配的结果</h3>
-                    <p class="mt-1 text-sm text-gray-500">请尝试其他关键词或更换数据源</p>
+                    <p class="mt-1 text-sm text-gray-500">请尝试其他关键词</p>
                 </div>
             `;
             hideLoading();
@@ -799,7 +774,8 @@ async function search() {
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;');
-            const sourceInfo = item.source_name ?
+            const showBadges = typeof AGGREGATED_SEARCH_CONFIG !== 'undefined' && AGGREGATED_SEARCH_CONFIG.showSourceBadges;
+            const sourceInfo = showBadges && item.source_name ?
                 `<span class="bg-[#222] text-xs px-1.5 py-0.5 rounded-full">${item.source_name}</span>` : '';
             const sourceCode = item.source_code || '';
 
@@ -971,8 +947,9 @@ async function showDetails(id, vod_name, sourceCode) {
         const modalTitle = document.getElementById('modalTitle');
         const modalContent = document.getElementById('modalContent');
 
-        // 显示来源信息
-        const sourceName = data.videoInfo && data.videoInfo.source_name ?
+        // 去敏模式：不向用户暴露内部来源名称
+        const showBadges = typeof AGGREGATED_SEARCH_CONFIG !== 'undefined' && AGGREGATED_SEARCH_CONFIG.showSourceBadges;
+        const sourceName = showBadges && data.videoInfo && data.videoInfo.source_name ?
             ` <span class="text-sm font-normal text-gray-400">(${data.videoInfo.source_name})</span>` : '';
 
         // 不对标题进行截断处理，允许完整显示
